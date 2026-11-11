@@ -62,3 +62,10 @@ CREATE TABLE IF NOT EXISTS silver.erp_px_cat_g1v2 (
     subcat       VARCHAR(100),
     maintenance  VARCHAR(10)
 );
+alter table silver.crm_cust_info add column dwh_create_time timestamp default current_timestamp 
+alter table silver.crm_prd_info add column dwh_create_time timestamp default current_timestamp 
+alter table silver.crm_sales_details add column dwh_create_time timestamp default current_timestamp 
+alter table silver.erp_cust_az12 add column dwh_create_time timestamp default current_timestamp
+alter table silver.erp_loca101 add column dwh_create_time timestamp default current_timestamp 
+alter table silver.erp_px_cat_g1v2 add column dwh_create_time timestamp default current_timestamp 
+
