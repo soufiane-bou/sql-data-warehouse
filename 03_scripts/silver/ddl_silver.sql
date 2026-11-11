@@ -1,3 +1,11 @@
+-- =============================================================
+-- Silver Layer DDL
+-- Creates silver schema tables if they do not already exist.
+-- =============================================================
+
+CREATE SCHEMA IF NOT EXISTS silver;
+
+-- Customer information
 CREATE TABLE IF NOT EXISTS silver.crm_cust_info (
     cst_id              INTEGER,
     cst_key             VARCHAR(50),
@@ -7,7 +15,6 @@ CREATE TABLE IF NOT EXISTS silver.crm_cust_info (
     cst_gndr            VARCHAR(20),
     cst_create_date     DATE
 );
-GO
 
 -- Product information
 CREATE TABLE IF NOT EXISTS silver.crm_prd_info (
@@ -19,7 +26,6 @@ CREATE TABLE IF NOT EXISTS silver.crm_prd_info (
     prd_start_dt  DATE,
     prd_end_dt    DATE
 );
-GO
 
 -- Sales details
 CREATE TABLE IF NOT EXISTS silver.crm_sales_details (
@@ -33,24 +39,21 @@ CREATE TABLE IF NOT EXISTS silver.crm_sales_details (
     sls_quantity  INTEGER,
     sls_price     NUMERIC(12,2)
 );
-GO
 
 -- ERP source tables
 
--- Customer 
+-- Customer
 CREATE TABLE IF NOT EXISTS silver.erp_cust_az12 (
     cid    VARCHAR(50),
     bdate  DATE,
     gen    VARCHAR(20)
 );
-GO
 
--- Location 
+-- Location
 CREATE TABLE IF NOT EXISTS silver.erp_loca101 (
     cid    VARCHAR(50),
     cntry  VARCHAR(100)
 );
-GO
 
 -- Product category data
 CREATE TABLE IF NOT EXISTS silver.erp_px_cat_g1v2 (
@@ -59,4 +62,3 @@ CREATE TABLE IF NOT EXISTS silver.erp_px_cat_g1v2 (
     subcat       VARCHAR(100),
     maintenance  VARCHAR(10)
 );
-GO
