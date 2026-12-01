@@ -1,15 +1,17 @@
--- Bronze layer DDL for data warehouse
--- This script creates schemas and tables if they do not already exist.
+-- =============================================================
+-- Bronze Layer DDL
+-- Creates schemas and tables if they do not already exist.
 -- Run once to bootstrap the bronze layer.
+-- =============================================================
 
 -- Create schemas
 CREATE SCHEMA IF NOT EXISTS bronze;
 CREATE SCHEMA IF NOT EXISTS silver;
 CREATE SCHEMA IF NOT EXISTS gold;
-GO
 
 -- Bronze tables
 -- CRM source tables
+
 -- Customer information
 CREATE TABLE IF NOT EXISTS bronze.crm_cust_info (
     cst_id              INTEGER,
@@ -20,7 +22,6 @@ CREATE TABLE IF NOT EXISTS bronze.crm_cust_info (
     cst_gndr            VARCHAR(20),
     cst_create_date     DATE
 );
-GO
 
 -- Product information
 CREATE TABLE IF NOT EXISTS bronze.crm_prd_info (
@@ -32,7 +33,6 @@ CREATE TABLE IF NOT EXISTS bronze.crm_prd_info (
     prd_start_dt  DATE,
     prd_end_dt    DATE
 );
-GO
 
 -- Sales details
 CREATE TABLE IF NOT EXISTS bronze.crm_sales_details (
@@ -46,24 +46,21 @@ CREATE TABLE IF NOT EXISTS bronze.crm_sales_details (
     sls_quantity  INTEGER,
     sls_price     NUMERIC(12,2)
 );
-GO
 
 -- ERP source tables
 
--- Customer 
+-- Customer
 CREATE TABLE IF NOT EXISTS bronze.erp_cust_az12 (
     cid    VARCHAR(50),
     bdate  DATE,
     gen    VARCHAR(20)
 );
-GO
 
--- Location 
+-- Location
 CREATE TABLE IF NOT EXISTS bronze.erp_loca101 (
     cid    VARCHAR(50),
     cntry  VARCHAR(100)
 );
-GO
 
 -- Product category data
 CREATE TABLE IF NOT EXISTS bronze.erp_px_cat_g1v2 (
@@ -72,4 +69,4 @@ CREATE TABLE IF NOT EXISTS bronze.erp_px_cat_g1v2 (
     subcat       VARCHAR(100),
     maintenance  VARCHAR(10)
 );
-GO
+
