@@ -87,36 +87,37 @@ BEGIN
 
         RAISE NOTICE '>> Inserting data into silver.crm_prd_info';
 
-        INSERT INTO silver.crm_prd_info(
-            prd_id, prd_key, cat_id, prd_nm,
-            prd_cost, prd_line, prd_start_dt, prd_end_dt
-        )
-        SELECT
-            prd_id,
-            SUBSTRING(prd_key, 7, LENGTH(TRIM(prd_key))),
-            REPLACE(SUBSTRING(prd_key, 1, 5), '-', '_'),
-            TRIM(prd_nm),
+INSERT INTO silver.crm_prd_info (
+    prd_id, cat_id, prd_key, prd_nm,
+    prd_cost, prd_line, prd_start_dt, prd_end_dt
+)
+SELECT
+    prd_id,
+    REPLACE(SUBSTRING(prd_key FROM 1 FOR 5), '-', '_') AS cat_id,
+    SUBSTRING(prd_key FROM 7)                           AS prd_key,
+    TRIM(prd_nm),
 
-            CASE
-                WHEN prd_cost IS NULL THEN 0
-                ELSE prd_cost
-            END,
+    CASE
+        WHEN prd_cost IS NULL THEN 0
+        ELSE prd_cost
+    END,
 
-            CASE
-                WHEN TRIM(UPPER(prd_line)) = 'M' THEN 'Mountain'
-                WHEN TRIM(UPPER(prd_line)) = 'R' THEN 'Road'
-                WHEN TRIM(UPPER(prd_line)) = 'S' THEN 'Touring'
-                ELSE 'not defined'
-            END,
+    CASE
+        WHEN TRIM(UPPER(prd_line)) = 'M' THEN 'Mountain'
+        WHEN TRIM(UPPER(prd_line)) = 'R' THEN 'Road'
+        WHEN TRIM(UPPER(prd_line)) = 'S' THEN 'Touring'
+        ELSE 'not defined'
+    END,
 
-            prd_start_dt,
+    prd_start_dt,
 
-            LEAD(prd_start_dt, 1) OVER (
-                PARTITION BY prd_key
-                ORDER BY prd_start_dt ASC
-            ) - 1
-
-        FROM bronze.crm_prd_info;
+    (
+        LEAD(prd_start_dt, 1) OVER (
+            PARTITION BY prd_key
+            ORDER BY prd_start_dt ASC
+        )::DATE - 1
+    )
+FROM bronze.crm_prd_info;
 
         GET DIAGNOSTICS v_rows_inserted = ROW_COUNT;
 
@@ -359,3 +360,4 @@ BEGIN
 
 END;
 $$;
+
