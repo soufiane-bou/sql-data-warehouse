@@ -1,14 +1,9 @@
 # Data Warehouse and Analytics Project
 
-The materials of the data warehouse project: the source files, every script from the videos, and the docs.
-
-You take raw files from two systems, a CRM and an ERP, and build one data warehouse in SQL Server. At the end, the data is clean and ready for analysis.
-
-**New here? Open the setup guide in the `00_setup` folder.** It walks you through installing SQL Server and creating the database, on Windows and Mac, with the fixes for the common errors.
+You take raw files from two systems, a CRM and an ERP, and build one data warehouse in Postgresql. At the end, the data is clean and ready for analysis.
 
 ```
 sql-data-warehouse-project/
-├── 00_setup/               the setup guide, and the one-click Docker start for Mac
 ├── 01_datasets/            the six source files the project loads
 │   ├── source_crm/         three files from the CRM system
 │   └── source_erp/         three files from the ERP system
@@ -21,16 +16,16 @@ sql-data-warehouse-project/
 └── 04_tests/               checks the quality of the silver and gold data
 ```
 
-The project reads the six files from `C:\sql\dwh_project\01_datasets\`. Put the folder there, or change the six paths in `03_scripts/bronze/proc_load_bronze.sql`. The videos show the folders without numbers: `datasets` there is `01_datasets` here, `scripts` is `03_scripts`.
+The project reads the six files from `\01_datasets\`.
 
 ---
 
 ## 🏗️ Data Architecture
 
 The data architecture for this project follows Medallion Architecture **Bronze**, **Silver**, and **Gold** layers:
-![Data Architecture](02_docs/data_architecture.png)
+![Data Architecture](02_docs/)
 
-1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
+1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into postgresql Database.
 2. **Silver Layer**: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
 3. **Gold Layer**: Houses business-ready data modeled into a star schema required for reporting and analytics.
 
@@ -49,7 +44,7 @@ In this project, you:
 
 ## 🛠️ Important Links & Tools
 
-- **SQL Server and SSMS:** the setup guide in `00_setup` has the links and every step.
+- **PostgreSQL:** .
 - **[Git](https://github.com/):** a GitHub account, to save and share your project.
 
 ---
